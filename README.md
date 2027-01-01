@@ -4,9 +4,13 @@
 
 **[下载 Windows x64 版](https://github.com/xishitang1-jpg/FreeBuds-SE3-Desktop/releases/latest)** · [使用说明](docs/使用说明.txt) · [反馈问题](https://github.com/xishitang1-jpg/FreeBuds-SE3-Desktop/issues) · [MIT 许可](LICENSE)
 
-![FreeBuds SE 3 浅色与深色电量面板，使用演示读数](docs/preview.png)
+## 🔍 界面预览 · Preview
 
-*浅色和深色外观预览。图中电量为演示数据。*
+| 浅色主题 · Light theme | 深色主题 · Dark theme |
+| :---: | :---: |
+| ![浅色主题下，耳机和充电盒旋转，电量面板滑出后重新滑入](docs/preview-light.webp) | ![深色主题下，耳机和充电盒旋转，电量面板滑出后重新滑入](docs/preview-dark.webp) |
+
+动图使用演示电量，以 30 帧/秒循环播放。[查看静态对比图](docs/preview.png)
 
 ## 开始使用
 
