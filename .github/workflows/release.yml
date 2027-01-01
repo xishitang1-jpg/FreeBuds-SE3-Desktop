@@ -1,0 +1,41 @@
+name: Publish FreeBuds SE 3 v0.3.0
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and run offline tests
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE:/project" -w /project/source debian:13-slim sh -ec '
+            apt-get update -qq
+            apt-get install -y --no-install-recommends build-essential binutils imagemagick libubsan1
+            sh build.sh
+            sh test.sh
+          '
+      - name: Package the portable app and calculate checksums
+        run: |
+          mkdir dist
+          cp FreeBudsSE3.exe LICENSE dist/
+          sed 's/\r\?$/\r/' docs/使用说明.txt > dist/使用说明.txt
+          cd dist
+          sha256sum FreeBudsSE3.exe
+          zip -9 FreeBudsSE3-v0.3.0-Windows-x64.zip FreeBudsSE3.exe LICENSE 使用说明.txt
+          unzip -t FreeBudsSE3-v0.3.0-Windows-x64.zip
+          sha256sum FreeBudsSE3-v0.3.0-Windows-x64.zip > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - name: Publish v0.3.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.3.0 dist/*.zip dist/SHA256SUMS.txt \
+            --target "$GITHUB_SHA" --title "FreeBuds SE 3 Desktop v0.3.0 · 高刷新率版" \
+            --notes-file docs/release-0.3.0.md

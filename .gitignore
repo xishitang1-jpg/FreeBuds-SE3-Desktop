@@ -1,0 +1,13 @@
+/FreeBudsSE3.exe
+/source/*.o
+/source/*.bgra
+/source/*.raw
+/source/*.svg
+/source/*.mp4
+/source/imports.def
+/source/bake
+/source/test
+/source/integration
+/source/display_test
+/source/preview
+/dist/
